@@ -1,306 +1,53 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nguyễn Đoàn Phương Duyên | Portfolio</title>
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Segoe UI', sans-serif;
-}
-
-html { scroll-behavior: smooth; }
-
-body {
-    background: #fff8fc;
-    color: #334155;
-    line-height: 1.7;
-}
-
-header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: white;
-    padding: 15px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    box-shadow: 0 2px 12px #00000010;
-}
-
-.logo {
-    color: #db2777;
-    font-size: 21px;
-    font-weight: bold;
-}
-
-nav {
-    display: flex;
-    gap: 15px;
-    flex-wrap: wrap;
-}
-
-nav a {
-    text-decoration: none;
-    color: #334155;
-    font-weight: 600;
-}
-
-nav a:hover { color: #db2777; }
-
-.hero {
-    min-height: 580px;
-    padding: 70px 9%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 45px;
-    background: linear-gradient(120deg,#fce7f3,#fff8fc);
-}
-
-.hero-content { flex: 1; }
-
-.welcome {
-    color: #db2777;
-    font-weight: bold;
-    letter-spacing: 2px;
-}
-
-.hero h1 {
-    font-size: 42px;
-    color: #172033;
-    line-height: 1.3;
-    margin: 18px 0;
-}
-
-.hero h1 span { color: #db2777; }
-
-.hero p {
-    max-width: 530px;
-    margin-bottom: 25px;
-}
-
-.hero-img {
-    width: 330px;
-    height: 430px;
-    object-fit: cover;
-    border-radius: 25px;
-    border: 7px solid white;
-    box-shadow: 0 10px 30px #db277733;
-}
-
-.btn {
-    display: inline-block;
-    background: #db2777;
-    color: white;
-    padding: 12px 25px;
-    border-radius: 30px;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-section { padding: 75px 9%; }
-
-.title {
-    text-align: center;
-    color: #be185d;
-    font-size: 30px;
-    margin-bottom: 10px;
-}
-
-.subtitle {
-    text-align: center;
-    color: #64748b;
-    margin-bottom: 40px;
-}
-
-.about {
-    display: grid;
-    grid-template-columns: 1fr 1.3fr;
-    gap: 40px;
-    align-items: center;
-}
-
-.about img {
-    width: 100%;
-    height: 320px;
-    object-fit: cover;
-    border-radius: 20px;
-}
-
-.about h3 {
-    font-size: 24px;
-    color: #172033;
-    margin-bottom: 15px;
-}
-
-.about p { margin-bottom: 12px; }
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
-    gap: 25px;
-}
-
-.card {
-    background: white;
-    padding: 25px;
-    border-radius: 18px;
-    box-shadow: 0 5px 20px #00000009;
-    border: 1px solid #fce7f3;
-    transition: .3s;
-}
-
-.card:hover { transform: translateY(-7px); }
-
-.card img {
-    width: 100%;
-    height: 175px;
-    object-fit: cover;
-    border-radius: 12px;
-    margin-bottom: 15px;
-}
-
-.card h3 {
-    color: #be185d;
-    margin-bottom: 10px;
-}
-
-.icon {
-    font-size: 38px;
-    margin-bottom: 10px;
-}
-
-.skills {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 30px;
-}
-.skill {
-    background: #fce7f3;
-    color: #be185d;
-    padding: 9px 20px;
-    border-radius: 25px;
-    font-weight: bold;
-}
-
-.music-section {
-    background: linear-gradient(120deg,#fce7f3,#fff);
-    border-radius: 25px;
-    text-align: center;
-    padding: 40px 20px;
-}
-
-.music-section h3 {
-    color: #be185d;
-    font-size: 23px;
-    margin: 10px;
-}
-
-.music-section audio {
-    width: min(100%, 500px);
-    margin-top: 15px;
-}
-
-.contact {
-    background: linear-gradient(120deg,#fce7f3,#fff);
-    border-radius: 25px;
-    padding: 45px 20px;
-    text-align: center;
-}
-
-.contact p { margin: 12px 0; }
-
-footer {
-    background: #172033;
-    color: white;
-    text-align: center;
-    padding: 25px;
-}
-
-.music-player {
-    position: fixed;
-    right: 15px;
-    bottom: 15px;
-    z-index: 9999;
-    width: 250px;
-    background: white;
-    border: 1px solid #fbcfe8;
-    border-radius: 18px;
-    padding: 12px;
-    box-shadow: 0 4px 20px #db277744;
-    text-align: center;
-}
-
-.music-player p {
-    color: #be185d;
-    font-weight: bold;
-    margin-bottom: 7px;
-}
-
-.music-player button {
-    border: none;
-    border-radius: 25px;
-    padding: 10px 20px;
-    background: #db2777;
-    color: white;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.music-player audio {
-    width: 100%;
-}
-
-@media(max-width:750px) {
-    header {
-        flex-direction: column;
-        gap: 12px;
-    }
-
-    nav {
-        justify-content: center;
-        gap: 10px;
-    }
-
-    .hero {
-        flex-direction: column-reverse;
-        text-align: center;
-        padding: 50px 6%;
-    }
-
-    .hero h1 { font-size: 32px; }
-
-    .hero-img {
-        width: 260px;
-        height: 340px;
-    }
-
-    .about { grid-template-columns: 1fr; }
-
-    section { padding: 55px 6%; }
-
-    .music-player {
-        width: 210px;
-        right: 10px;
-        bottom: 10px;
-    }
-}
-</style>
-</head>
-
-<body>
-
-<header>
-    <div class="logo">PHƯƠNG DUYÊN.</div>
-    <nav>
-        <a href="#home">Trang chủ</a>
-        <a href="#about">Giới thiệu</a>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#18181b">
+  <meta name="description" content="Portfolio cá nhân của Nguyễn Đoàn Phương Duyên.">
+  <title>Portfolio cá nhân | Nguyễn Đoàn Phương Duyên</title>
+  <style>
+    :root{--primary:#0f766e;--primary-dark:#115e59;--accent:#ea580c;--dark:#18181b;--bg:#fff;--soft:#f8fafc;--text:#1e293b;--muted:#475569;--border:#e2e8f0}
+    *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif}
+    html{scroll-behavior:smooth;scroll-padding-top:85px}
+    body{background:var(--bg);color:var(--text);line-height:1.65}
+    header{background:var(--dark);color:#fff;padding:13px 6%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:30;box-shadow:0 4px 14px #0003}
+    .brand{font-size:1.2rem;font-weight:800;color:#2dd4bf;line-height:1.15;letter-spacing:.4px}
+    nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+    nav a{color:#f8fafc;text-decoration:none;font-weight:600;font-size:.92rem;padding:4px 6px;border-radius:6px}
+    nav a:hover{color:#2dd4bf;background:#ffffff14}
+    .sound-btn{background:#ea580c33;color:#fb923c;border:1px solid #f97316;padding:7px 13px;border-radius:999px;font-size:.85rem;font-weight:700;cursor:pointer}
+    .sound-btn.active{background:var(--accent);color:#fff}
+    .hero{background:linear-gradient(135deg,#042f2e 0%,#115e59 50%,#0f766e 100%);color:#fff;text-align:center;padding:48px 20px 52px}
+    .avatar-circle{width:178px;height:178px;border-radius:50%;overflow:hidden;margin:0 auto 20px;border:5px solid #fff;box-shadow:0 8px 26px #0006;background:#d1d5db}
+    .avatar-circle img{width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block}
+    .hero h1{font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.25;margin-bottom:14px;font-weight:800}
+    .hero p{max-width:700px;margin:0 auto 22px;color:#ccfbf1;font-size:1.03rem}
+    .highlight-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:24px}
+    .h-tag{background:#ffffff29;border:1px solid #ffffff59;color:#fff;padding:6px 14px;border-radius:999px;font-size:.88rem;font-weight:700}
+    .hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:24px}
+    .btn-main,.btn-outline{display:inline-block;padding:12px 24px;border-radius:7px;font-weight:800;font-size:.94rem;text-decoration:none;letter-spacing:.3px;min-width:210px}
+    .btn-main{background:var(--accent);color:#fff}.btn-main:hover{background:#c2410c}
+    .btn-outline{background:transparent;color:#fff;border:2px solid #fff}.btn-outline:hover{background:#ffffff20}
+    .social-row{display:flex;justify-content:center;gap:12px;font-size:.9rem;font-weight:700;flex-wrap:wrap}
+    .social-row span{background:#0f172a59;padding:6px 12px;border-radius:8px} section{padding:46px 6%}
+    .section-banner{border-radius:16px;padding:23px 18px;margin-bottom:26px;text-align:center;color:#fff;box-shadow:0 10px 24px #0f172a24}
+    .banner-about{background:linear-gradient(135deg,#18181b,#115e59 52%,#0f766e)}
+    .banner-skills{background:linear-gradient(135deg,#042f2e,#0f766e 55%,#ea580c)}
+    .banner-projects{background:linear-gradient(135deg,#072827,#115e59 50%,#2dd4bf)}
+    .banner-pill{display:inline-block;background:#ffffff33;border:1px solid #ffffff59;padding:4px 12px;border-radius:999px;font-size:.8rem;font-weight:800;margin-bottom:8px;letter-spacing:.4px}
+    .section-banner h3{font-size:1.3rem;font-weight:800;margin-bottom:4px}.section-banner p{font-size:.94rem;color:#ccfbf1}
+    .intro-box{text-align:center;max-width:760px;margin:0 auto}
+    .intro-box h2{color:var(--primary);font-size:1.95rem;margin-bottom:16px;font-weight:800}
+    .intro-box p{color:var(--muted);margin-bottom:16px;font-size:1rem}
+    .info-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:20px 0 14px;text-align:left}
+    .info-item{background:#f0fdfa;border:1px solid #99f6e4;border-radius:12px;padding:16px}
+    .info-item.dream-card{background:#fff7ed;border-color:#fdba74}
+    .info-item strong{display:block;color:var(--primary-dark);font-size:.98rem;margin-bottom:4px}
+    .info-item.dream-card strong{color:#9a3412}.info-item span{color:var(--muted);font-size:.92rem}
+    .btn-resume{display:inline-block;margin-top:10px;background:var(--accent);color:#fff;padding:12px 23px;border-radius:7px;font-weight:800;text-decoration:none;font-size:.94rem}
+    .skills-wrap{background:var(--soft);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+    .section-heading{text-align:center;font-size:1.85rem;font-weight:800;color:#0f172a;margin-bottom:28px;padding-bottom:12px}
+    .section-heading:after{content:"";display:block;width:86px;height:4px;background:var(--accent);margin:10px auto 0;border-radius:2px}
+    .skill-item{max-width:1000px;
+      
